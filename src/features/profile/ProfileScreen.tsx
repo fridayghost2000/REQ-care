@@ -12,7 +12,6 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
@@ -110,14 +109,9 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <h2 className="truncate text-sm font-semibold text-foreground">
-                {SAMPLE_CUSTOMER.name}
-              </h2>
-              <Badge variant="secondary" className="text-[10px] font-medium">
-                Sample
-              </Badge>
-            </div>
+            <h2 className="truncate text-sm font-semibold text-foreground">
+              {SAMPLE_CUSTOMER.name}
+            </h2>
             <p className="truncate text-xs text-muted-foreground">
               {SAMPLE_CUSTOMER.email}
             </p>

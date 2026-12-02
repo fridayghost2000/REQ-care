@@ -20,7 +20,7 @@ const NAV_ITEMS: Array<{
   { id: 'profile', label: 'Profile', icon: User },
 ]
 
-/** Docked 4-tab bottom navigation bar inside the mobile app shell. */
+/** Minimal 4-tab bottom navigation bar inside the mobile app shell. */
 export function BottomNav({
   activeTab,
   onSelectTab,
@@ -31,7 +31,7 @@ export function BottomNav({
       aria-label="Main navigation"
       className="shrink-0 border-t border-border bg-card pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="mx-auto grid max-w-2xl grid-cols-4 gap-1 px-2 py-1.5">
+      <div className="mx-auto grid max-w-2xl grid-cols-4 gap-1 px-2 py-1">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon
           const isActive = activeTab === item.id
@@ -43,16 +43,19 @@ export function BottomNav({
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'relative flex h-auto min-h-[48px] flex-col items-center justify-center gap-1 rounded-md px-2 py-1 text-[11px] hover:bg-transparent',
+                'relative flex h-auto min-h-[48px] flex-col items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] hover:bg-transparent',
                 isActive
                   ? 'font-medium text-primary hover:text-primary'
                   : 'font-normal text-muted-foreground hover:text-foreground',
               )}
             >
-              <span className="relative flex h-6 w-10 items-center justify-center">
+              {isActive && (
+                <span className="absolute top-0 h-0.5 w-6 bg-primary" />
+              )}
+              <span className="relative flex h-5 w-8 items-center justify-center">
                 <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                 {item.id === 'requests' && activeRequestCount > 0 && (
-                  <span className="tabular-nums absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-md bg-primary px-1 text-[10px] font-medium text-primary-foreground">
+                  <span className="tabular-nums absolute -right-1 -top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-md bg-primary px-1 text-[9px] font-medium text-primary-foreground">
                     {activeRequestCount}
                   </span>
                 )}

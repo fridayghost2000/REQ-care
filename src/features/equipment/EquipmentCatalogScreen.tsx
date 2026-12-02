@@ -1,4 +1,4 @@
-import { ChevronRight, Info, Search, SlidersHorizontal } from 'lucide-react'
+import { ChevronRight, Search, SlidersHorizontal } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { ReqImage } from '@/components/layout/ReqImage'
 import { Badge } from '@/components/ui/badge'
@@ -180,22 +180,14 @@ export function EquipmentCatalogScreen({
               onClick={() => setSelectedCategory(category)}
               className={cn(
                 'h-8 shrink-0 rounded-md px-3 text-xs font-medium',
-                !isSelected && 'bg-card text-muted-foreground hover:text-foreground',
+                !isSelected &&
+                  'bg-card text-muted-foreground hover:text-foreground',
               )}
             >
               {category}
             </Button>
           )
         })}
-      </div>
-
-      {/* Discovery Notice */}
-      <div className="flex items-start gap-2.5 rounded-md border border-border bg-card p-3 text-xs text-muted-foreground">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} />
-        <p>
-          REQ&apos;s online catalog is coming soon. Browse categories below and
-          request a quote or rental inquiry from our team.
-        </p>
       </div>
 
       {/* Product Cards */}

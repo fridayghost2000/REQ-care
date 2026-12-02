@@ -50,7 +50,13 @@ export function MobileAppShell({
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#ECEFF4] px-4 py-6">
+    <div
+      className="flex min-h-screen w-full items-center justify-center overflow-hidden px-4 py-6"
+      style={{
+        background:
+          'radial-gradient(ellipse at 50% 30%, #F0F9FF 0%, #E6F4F1 55%, #DCECE8 100%)',
+      }}
+    >
       <PhoneFrame>{innerContent}</PhoneFrame>
     </div>
   )

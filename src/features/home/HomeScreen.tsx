@@ -14,7 +14,6 @@ import { ReqImage } from '@/components/layout/ReqImage'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Separator } from '@/components/ui/separator'
 import {
   EQUIPMENT_CATEGORIES,
   REQ_BRAND,
@@ -30,7 +29,7 @@ interface HomeScreenProps {
   unreadCount: number
 }
 
-/** Screen 1 — Minimal, presale-ready customer Home screen for REQ Care. */
+/** Screen 1 — Ultra-minimal customer Home screen for REQ Care. */
 export function HomeScreen({
   onNavigate,
   onOpenNotifications,
@@ -50,39 +49,39 @@ export function HomeScreen({
 
   const quickActions: Array<{
     label: string
-    sublabel: string
     icon: typeof ClipboardPlus
     type: RequestType
+    iconClass: string
   }> = [
     {
       label: 'Request quote',
-      sublabel: 'Equipment & rehab',
       icon: ClipboardPlus,
       type: 'Equipment',
+      iconClass: 'bg-[#EFF6FF] text-[#0B4A8F]',
     },
     {
       label: 'Rent equipment',
-      sublabel: 'Short-term mobility',
       icon: CalendarClock,
       type: 'Equipment Rental',
+      iconClass: 'bg-[#F0FDFA] text-[#0D9488]',
     },
     {
       label: 'Resupply order',
-      sublabel: 'Enteral, urological',
       icon: RefreshCw,
       type: 'Medical Supply Resupply',
+      iconClass: 'bg-[#ECFDF5] text-[#059669]',
     },
     {
       label: 'Repair & PMI',
-      sublabel: 'Maintenance visit',
       icon: Wrench,
       type: 'Repair / Maintenance',
+      iconClass: 'bg-[#EEF2FF] text-[#4F46E5]',
     },
   ]
 
   return (
     <div className="space-y-6 px-4 pt-4 pb-6">
-      {/* Top Bar: REQ Branding + Notifications */}
+      {/* Top Bar */}
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <img
@@ -110,7 +109,7 @@ export function HomeScreen({
         >
           <Bell className="h-4 w-4" strokeWidth={1.75} />
           {unreadCount > 0 && (
-            <span className="absolute right-2 top-2 h-2 w-2 rounded-md bg-primary" />
+            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-md bg-primary" />
           )}
         </Button>
       </header>
@@ -127,20 +126,20 @@ export function HomeScreen({
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search wheelchairs, scooters, lifts, beds..."
           aria-label="Search equipment"
-          className="h-11 rounded-md bg-card pl-10 pr-20 text-sm"
+          className="h-10 rounded-md bg-card pl-10 pr-20 text-sm"
         />
         <Button
           type="submit"
           size="sm"
-          className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-md px-3 text-xs font-medium"
+          className="absolute right-1 top-1/2 h-8 -translate-y-1/2 rounded-md px-3 text-xs font-medium"
         >
           Search
         </Button>
       </form>
 
-      {/* Hero Card featuring real REQ photography */}
+      {/* Hero Card */}
       <Card className="overflow-hidden rounded-md border-border bg-card pt-0">
-        <div className="relative h-40 w-full bg-muted">
+        <div className="h-40 w-full bg-muted">
           <ReqImage
             src="/images/req/req-services.webp"
             alt="Pediatric mobility care at Rehabilitation Equipment Associates"
@@ -148,22 +147,22 @@ export function HomeScreen({
         </div>
         <CardContent className="space-y-3 p-4">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-primary">
+            <p className="text-[11px] font-medium text-[#0D9488]">
               Serving {REQ_BRAND.serviceArea}
             </p>
-            <h1 className="text-xl font-semibold tracking-tight text-foreground">
+            <h1 className="text-lg font-semibold tracking-tight text-foreground">
               {REQ_BRAND.tagline}
             </h1>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Home medical equipment, complex rehabilitation, home
-              modifications, rentals, and medical supply resupply.
+              Home medical equipment, complex rehab, home modifications,
+              rentals, and resupply across NH, MA, and ME.
             </p>
           </div>
           <div className="flex gap-2">
             <Button
               type="button"
               onClick={() => onNavigate({ name: 'equipment' })}
-              className="h-10 flex-1 rounded-md text-xs font-medium"
+              className="h-9 flex-1 rounded-md text-xs font-medium"
             >
               Explore equipment
               <ArrowRight className="ml-1.5 h-3.5 w-3.5" strokeWidth={1.75} />
@@ -172,7 +171,7 @@ export function HomeScreen({
               type="button"
               variant="outline"
               onClick={() => onNavigate({ name: 'services' })}
-              className="h-10 rounded-md text-xs font-medium"
+              className="h-9 rounded-md px-4 text-xs font-medium"
             >
               Services
             </Button>
@@ -180,10 +179,10 @@ export function HomeScreen({
         </CardContent>
       </Card>
 
-      {/* Presale Customer Actions */}
+      {/* Quick Actions */}
       <section className="space-y-2.5">
-        <h2 className="text-sm font-semibold text-foreground">
-          Customer actions
+        <h2 className="text-xs font-semibold text-muted-foreground">
+          Quick actions
         </h2>
         <div className="grid grid-cols-2 gap-2.5">
           {quickActions.map((action) => {
@@ -199,19 +198,14 @@ export function HomeScreen({
                     presetType: action.type,
                   })
                 }
-                className="flex h-auto items-start justify-start gap-2.5 rounded-md bg-card p-3 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:bg-muted/60"
+                className="flex h-12 items-center justify-start gap-2.5 rounded-md bg-card px-2.5 text-left text-xs font-medium shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:bg-muted/40"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-foreground">
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${action.iconClass}`}
+                >
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-medium text-foreground">
-                    {action.label}
-                  </p>
-                  <p className="truncate text-[11px] font-normal text-muted-foreground">
-                    {action.sublabel}
-                  </p>
-                </div>
+                </span>
+                <span className="truncate text-foreground">{action.label}</span>
               </Button>
             )
           })}
@@ -221,8 +215,8 @@ export function HomeScreen({
       {/* Browse Categories */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-foreground">
-            Equipment categories
+          <h2 className="text-xs font-semibold text-muted-foreground">
+            Categories
           </h2>
           <button
             type="button"
@@ -255,7 +249,7 @@ export function HomeScreen({
       {/* Our Services */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-foreground">
+          <h2 className="text-xs font-semibold text-muted-foreground">
             Our services
           </h2>
           <button
@@ -275,9 +269,9 @@ export function HomeScreen({
               onClick={() =>
                 onNavigate({ name: 'service-detail', serviceId: service.id })
               }
-              className="w-56 shrink-0 cursor-pointer overflow-hidden rounded-md border-border bg-card transition-colors hover:bg-muted/30"
+              className="w-52 shrink-0 cursor-pointer overflow-hidden rounded-md border-border bg-card pt-0 transition-colors hover:bg-muted/30"
             >
-              <div className="h-28 w-full overflow-hidden bg-muted">
+              <div className="h-24 w-full overflow-hidden bg-muted">
                 <ReqImage src={service.image} alt={service.title} />
               </div>
               <CardContent className="space-y-1 p-3">
@@ -293,10 +287,10 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* Popular Equipment */}
+      {/* Featured Equipment */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-foreground">
+          <h2 className="text-xs font-semibold text-muted-foreground">
             Featured equipment
           </h2>
           <button
@@ -327,15 +321,12 @@ export function HomeScreen({
                   />
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-[11px] font-medium text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     {item.category}
                   </p>
                   <h3 className="truncate text-xs font-semibold text-foreground">
                     {item.name}
                   </h3>
-                  <p className="truncate text-[11px] text-muted-foreground">
-                    {item.shortDescription}
-                  </p>
                 </div>
                 <ChevronRight
                   className="h-4 w-4 shrink-0 text-muted-foreground"
@@ -347,46 +338,29 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* Support & CareCredit */}
-      <Card className="rounded-md border-border bg-card">
-        <CardContent className="space-y-3 p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <Headphones
-                className="h-4 w-4 shrink-0 text-primary"
-                strokeWidth={1.75}
-              />
-              <div>
-                <p className="text-xs font-semibold text-foreground">
-                  Branches in NH, MA &amp; ME
-                </p>
-                <p className="text-[11px] text-muted-foreground">
-                  Manchester HQ · Haverhill · Lewiston
-                </p>
-              </div>
+      {/* Support */}
+      <Card className="rounded-md border-[#CCFBF1] bg-[#F0FDFA]">
+        <CardContent className="flex items-center justify-between gap-3 p-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#CCFBF1] text-[#0F766E]">
+              <Headphones className="h-4 w-4" strokeWidth={1.75} />
+            </span>
+            <div>
+              <p className="text-xs font-semibold text-foreground">Need help?</p>
+              <p className="text-[11px] text-[#0F766E]">
+                NH, MA &amp; ME branches
+              </p>
             </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => onNavigate({ name: 'support' })}
-              className="h-8 rounded-md text-xs font-medium"
-            >
-              Contact REQ
-            </Button>
           </div>
-          <Separator />
-          <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-            <span>CareCredit financing information available via REQ</span>
-            <a
-              href={REQ_BRAND.careCreditUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-primary hover:underline"
-            >
-              reqinc.com
-            </a>
-          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => onNavigate({ name: 'support' })}
+            className="h-8 rounded-md border-[#99F6E4] bg-card text-xs font-medium text-[#0F766E] hover:bg-[#CCFBF1]/40"
+          >
+            Contact REQ
+          </Button>
         </CardContent>
       </Card>
     </div>
