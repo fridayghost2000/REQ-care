@@ -150,28 +150,28 @@ export function HomeScreen({
             <p className="text-[11px] font-medium text-[#0D9488]">
               Serving {REQ_BRAND.serviceArea}
             </p>
-            <h1 className="text-lg font-semibold tracking-tight text-foreground">
+            <h1 className="font-heading text-[19px] font-semibold tracking-tight text-foreground">
               {REQ_BRAND.tagline}
             </h1>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="text-[12px] leading-relaxed text-muted-foreground">
               Home medical equipment, complex rehab, home modifications,
               rentals, and resupply across NH, MA, and ME.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 pt-0.5">
             <Button
               type="button"
               onClick={() => onNavigate({ name: 'equipment' })}
-              className="h-9 flex-1 rounded-md text-xs font-medium"
+              className="h-10 flex-1 rounded-md text-[13px] font-medium"
             >
               Explore equipment
-              <ArrowRight className="ml-1.5 h-3.5 w-3.5" strokeWidth={1.75} />
+              <ArrowRight className="ml-1.5 h-3.5 w-3.5" strokeWidth={1.5} />
             </Button>
             <Button
               type="button"
               variant="outline"
               onClick={() => onNavigate({ name: 'services' })}
-              className="h-9 rounded-md px-4 text-xs font-medium"
+              className="h-10 rounded-md border-black/8 bg-[#F4F4F5] px-4 text-[13px] font-medium text-foreground hover:bg-[#EAEAEF]"
             >
               Services
             </Button>
@@ -198,7 +198,7 @@ export function HomeScreen({
                     presetType: action.type,
                   })
                 }
-                className="flex h-12 items-center justify-start gap-2.5 rounded-md bg-card px-2.5 text-left text-xs font-medium shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:bg-muted/40"
+                className="flex h-11 items-center justify-start gap-2.5 rounded-md border-black/8 bg-card px-2.5 text-left text-[12px] font-medium shadow-[0_1px_2px_rgba(23,23,23,0.04)] hover:bg-[#F4F4F5]"
               >
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${action.iconClass}`}

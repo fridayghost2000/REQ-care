@@ -1,4 +1,9 @@
-import { ClipboardList, Home, Package, User } from 'lucide-react'
+import {
+  Accessibility,
+  CircleUserRound,
+  FileText,
+  Home,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { AppTab } from '@/types'
@@ -15,9 +20,9 @@ const NAV_ITEMS: Array<{
   icon: typeof Home
 }> = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'equipment', label: 'Equipment', icon: Package },
-  { id: 'requests', label: 'Requests', icon: ClipboardList },
-  { id: 'profile', label: 'Profile', icon: User },
+  { id: 'equipment', label: 'Equipment', icon: Accessibility },
+  { id: 'requests', label: 'Requests', icon: FileText },
+  { id: 'profile', label: 'Profile', icon: CircleUserRound },
 ]
 
 /** Minimal 4-tab bottom navigation bar inside the mobile app shell. */
@@ -52,10 +57,13 @@ export function BottomNav({
               {isActive && (
                 <span className="absolute top-0 h-0.5 w-6 bg-primary" />
               )}
-              <span className="relative flex h-5 w-8 items-center justify-center">
-                <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              <span className="relative flex h-6 w-8 items-center justify-center">
+                <Icon
+                  className="h-[19px] w-[19px]"
+                  strokeWidth={isActive ? 2 : 1.5}
+                />
                 {item.id === 'requests' && activeRequestCount > 0 && (
-                  <span className="tabular-nums absolute -right-1 -top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-md bg-primary px-1 text-[9px] font-medium text-primary-foreground">
+                  <span className="tabular-nums absolute -right-1 -top-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-md bg-primary px-1 text-[9px] font-medium text-primary-foreground">
                     {activeRequestCount}
                   </span>
                 )}

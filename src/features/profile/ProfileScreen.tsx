@@ -1,14 +1,14 @@
 import {
+  Accessibility,
   Bell,
-  CalendarClock,
+  Building2,
+  CalendarRange,
   ChevronRight,
-  ClipboardList,
-  Headphones,
-  Info,
+  CircleUserRound,
+  FileText,
+  LifeBuoy,
   LogOut,
-  MapPin,
-  Package,
-  User,
+  MapPinned,
 } from 'lucide-react'
 import { useState } from 'react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -49,27 +49,27 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
     [
       {
         label: 'Personal information',
-        icon: User,
+        icon: CircleUserRound,
         onClick: () => setActiveSheet('personal'),
       },
       {
         label: 'Saved addresses',
-        icon: MapPin,
+        icon: MapPinned,
         onClick: () => setActiveSheet('addresses'),
       },
       {
         label: 'My equipment',
-        icon: Package,
+        icon: Accessibility,
         onClick: () => setActiveSheet('equipment'),
       },
       {
         label: 'My rentals',
-        icon: CalendarClock,
+        icon: CalendarRange,
         onClick: () => setActiveSheet('rentals'),
       },
       {
         label: 'My requests',
-        icon: ClipboardList,
+        icon: FileText,
         onClick: () => onNavigate({ name: 'requests' }),
       },
     ],
@@ -81,12 +81,12 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
       },
       {
         label: 'Support & help',
-        icon: Headphones,
+        icon: LifeBuoy,
         onClick: () => onNavigate({ name: 'support' }),
       },
       {
         label: 'About REQ',
-        icon: Info,
+        icon: Building2,
         onClick: () => setActiveSheet('about'),
       },
     ],
@@ -95,7 +95,7 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
   return (
     <div className="space-y-4 px-4 pt-4 pb-8">
       <header>
-        <h1 className="text-lg font-semibold tracking-tight text-foreground">
+        <h1 className="font-heading text-[18px] font-semibold tracking-tight text-foreground">
           Profile
         </h1>
       </header>
@@ -144,8 +144,8 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
                 >
                   <div className="flex items-center gap-3">
                     <Icon
-                      className="h-4 w-4 text-muted-foreground"
-                      strokeWidth={1.75}
+                      className="h-[18px] w-[18px] text-muted-foreground"
+                      strokeWidth={1.5}
                     />
                     <span className="text-xs font-medium text-foreground">
                       {item.label}
@@ -153,7 +153,7 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
                   </div>
                   <ChevronRight
                     className="h-4 w-4 text-muted-foreground"
-                    strokeWidth={1.75}
+                    strokeWidth={1.5}
                   />
                 </Button>
               )

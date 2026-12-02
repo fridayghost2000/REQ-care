@@ -45,10 +45,10 @@ export function MyRequestsScreen({
     <div className="space-y-4 px-4 pt-4 pb-6">
       <header className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight text-foreground">
+          <h1 className="font-heading text-[18px] font-semibold tracking-tight text-foreground">
             My requests
           </h1>
-          <p className="text-xs text-muted-foreground">
+          <p className="mt-0.5 text-[12px] text-muted-foreground">
             Equipment, rental, repair, and resupply inquiries
           </p>
         </div>
